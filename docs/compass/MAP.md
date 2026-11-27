@@ -31,4 +31,4 @@ No capsule exists for these. Go to the source or the document named; write a cap
 | Navigation, footer, SEO tags, contact details | — | `src/lib/components/`, `src/lib/site.ts` | — |
 | A commit failing, the pre-commit hook or the Compass lint | — | `compass.config.json`, `package.json`, `.github/workflows/compass.yml`; read the traps index first | — |
 | Google Analytics, the cookie banner, consent or the privacy page | — | `src/app.html` (consent default and Google tag in `<head>`), `src/lib/consent.ts`, `src/lib/components/CookieBanner.svelte`, `src/routes/privacy/+page.svelte` | — |
-| Deploying, the domain, the sitemap | — | `wrangler.jsonc`, `svelte.config.js`, `src/routes/sitemap.xml/+server.ts`, `static/robots.txt` | — |
+| Deploying, the domain, the sitemap, llms.txt | — | `wrangler.jsonc`, `svelte.config.js`, `src/routes/sitemap.xml/+server.ts`, `src/routes/llms.txt/+server.ts`, `static/robots.txt` | — |

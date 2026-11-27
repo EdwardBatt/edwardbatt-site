@@ -22,7 +22,7 @@
 	<div class="wrap contact-page">
 		<div>
 			<h2>Book a call</h2>
-			<p>Pick a time that suits you. We’ll talk about your business, what is getting in the way, and what it would take to fix it. If I can’t help, I’ll say so.</p>
+			<p>Pick a time that suits you. We’ll talk about your business, what’s getting in the way, and what it would take to fix it. If I can’t help, I’ll say so.</p>
 			<a class="btn" href={bookingHref} target={bookingTarget} rel="noopener">Book a free 20-minute call</a>
 		</div>
 		<div>

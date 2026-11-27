@@ -103,29 +103,35 @@ export const foundations = {
 		'Where the last two are weak, a well-designed system can help build them. Then the sponsor matters most: the system can teach the discipline, but it takes leadership to make it the standard.'
 };
 
-/** Engagements that can be taken on their own, without the full lifecycle. */
+/** Engagements that can be taken on their own, without the full lifecycle. Each `id` is an anchor on /services/, linked from the homepage. */
 export const extras = [
 	{
+		id: 'custom-software-development',
 		title: 'Custom software development',
 		body: 'Web applications and platforms designed and built from your requirements, with tests, documentation and deployment. Engaged on its own or as part of a wider programme.'
 	},
 	{
+		id: 'systems-integration',
 		title: 'Systems integration',
 		body: 'Connecting the systems you already run so data moves between them without retyping: ERP, CRM, finance, messaging and the tools your team lives in.'
 	},
 	{
+		id: 'technical-review',
 		title: 'Technical review and architecture',
 		body: 'An independent assessment of an existing system, codebase or architecture, or the design of a new one, with findings your leadership can act on.'
 	},
 	{
+		id: 'ai-implementation',
 		title: 'AI implementation',
 		body: 'AI put to work on specific tasks, such as reading documents, drafting, matching and classification, with rules and human checkpoints around every consequential decision.'
 	},
 	{
+		id: 'platform-selection',
 		title: 'Platform selection and procurement',
 		body: 'Choosing between build and buy, comparing vendors and negotiating the contract, from someone who has run contracts and procurement on major energy projects.'
 	},
 	{
+		id: 'technical-leadership',
 		title: 'Hands-on technical leadership',
 		body: 'Fractional CTO or transformation lead: owning the technical direction and delivery when you do not have that person in-house.'
 	}
@@ -271,6 +277,25 @@ export const cases: CaseStudy[] = [
 		outcomeFigure: '0',
 		outcomeLabel: 'payments the AI can approve beyond its delegated limit',
 		status: 'Working prototype'
+	},
+	{
+		id: 'inbox',
+		kicker: 'Workflow automation',
+		title: 'Supplier invoices from the inbox to draft bills in Xero, with problem documents held back',
+		client: 'AI invoice inbox · n8n and Claude workflow, demo build',
+		problem:
+			'Supplier invoices arrive by email as PDFs, scans or phone photos. Each one has to be read, checked and entered into the accounting system, and the ones with problems must never get there.',
+		did: [
+			'The published workflow checks the inbox every minute; nobody has to start it',
+			'Claude reads each invoice, whether it is a PDF, a scan or a phone photo',
+			'Each invoice is checked against an approved-supplier list, then created as a draft bill in Xero',
+			'Duplicate invoice numbers, totals that do not add up, unapproved suppliers, unusual amounts and the wrong currency go to a review queue with the reason, and never reach Xero',
+			'Every document is logged with a link back to the email it came from'
+		],
+		outcome: 'Tested on 30 sample documents: 30 of 30 routed correctly, and none of the 9 problem documents reached Xero',
+		outcomeFigure: '30 of 30',
+		outcomeLabel: 'test documents routed correctly; none of the 9 problem documents reached Xero',
+		status: 'Working demo'
 	},
 	{
 		id: 'docintake',

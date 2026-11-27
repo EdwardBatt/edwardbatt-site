@@ -70,7 +70,7 @@
 		</div>
 		<div class="extras-grid">
 			{#each extras as x}
-				<div class="extra"><h3>{x.title}</h3><p>{x.body}</p></div>
+				<div class="extra" id={x.id}><h3>{x.title}</h3><p>{x.body}</p></div>
 			{/each}
 		</div>
 	</div>

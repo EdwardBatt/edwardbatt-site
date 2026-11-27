@@ -3,8 +3,10 @@
 	import { EMAIL, LINKEDIN_URL, bookingHref, BOOKING_URL } from '$lib/site';
 	let {
 		title = 'Let’s discuss your business challenges.',
-		lead = 'A free 20-minute conversation about where your business is losing time and money, and what it would take to fix it. If I can’t help, I’ll say so.'
-	} = $props();
+		lead = 'A free 20-minute conversation about where your business is losing time and money, and what it would take to fix it. If I can’t help, I’ll say so.',
+		// The second button: LinkedIn by default, or an email link.
+		secondary = 'linkedin'
+	}: { title?: string; lead?: string; secondary?: 'linkedin' | 'email' } = $props();
 	const bookingTarget = BOOKING_URL ? '_blank' : undefined;
 </script>
 
@@ -15,7 +17,11 @@
 			<p class="lead">{lead}</p>
 			<div class="hero-cta">
 				<a class="btn" href={bookingHref} target={bookingTarget} rel="noopener">Book a free 20-minute call</a>
-				<a class="btn ghost" href={LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn<ArrowUpRight aria-hidden="true" /></a>
+				{#if secondary === 'email'}
+					<a class="btn ghost" href={`mailto:${EMAIL}`}>Email me</a>
+				{:else}
+					<a class="btn ghost" href={LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn<ArrowUpRight aria-hidden="true" /></a>
+				{/if}
 			</div>
 		</div>
 		<div class="contact-lines">

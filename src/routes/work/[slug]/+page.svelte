@@ -82,4 +82,4 @@
 	</div>
 </section>
 
-<Cta title="Have a challenge like this one?" lead="A free 20-minute conversation about your business, what is getting in the way, and what it would take to fix it." />
+<Cta title="Have a challenge like this one?" lead="A free 20-minute conversation about your business, what’s getting in the way, and what it would take to fix it." />

@@ -187,7 +187,65 @@ export const casePages: CasePage[] = [
 				]
 			}
 		],
-		stack: 'Node and TypeScript with no runtime dependencies, Ed25519-signed authority, SQLite audit ledger, Anthropic API with an offline deterministic fallback for testing'
+		stack: 'Node and TypeScript with no runtime dependencies, Ed25519-signed authority, SQLite audit ledger, Anthropic API with an offline deterministic fallback for testing',
+		links: [{ label: 'The same problem from the inbox: AI invoice inbox', href: '/work/ai-invoice-inbox/' }]
+	},
+	{
+		slug: 'ai-invoice-inbox',
+		id: 'inbox',
+		role: 'Designed and built the full workflow',
+		title: 'AI invoice inbox: supplier emails to draft bills in Xero, with n8n and Claude',
+		description:
+			'An n8n workflow that reads supplier invoices from email with Claude, checks them against an approved-supplier list and creates draft bills in Xero. Anything that fails a check goes to a review queue with the reason and never reaches Xero. 30 of 30 test documents routed correctly.',
+		sections: [
+			{
+				heading: 'The problem',
+				paragraphs: [
+					'Supplier invoices arrive by email as PDFs, scans or phone photos. Someone has to open each one, read it, check it and enter it into the accounting system.',
+					'Most invoices are routine. The ones that matter are the exceptions: a duplicate, a total that does not add up, a supplier nobody approved. Those must never reach the books unchecked.'
+				]
+			},
+			{
+				heading: 'What I built',
+				paragraphs: [
+					'A workflow in n8n that starts where the invoices already arrive: the inbox. Once published, it checks the inbox every minute, with no clicks.'
+				],
+				bullets: [
+					'Claude reads each document, whether it is a PDF, a scan or a tilted phone photo',
+					'Each invoice is checked against an approved-supplier list kept in Google Sheets',
+					'Invoices that pass become draft bills in Xero, and the total is checked against Xero’s own figure before the invoice is marked accepted',
+					'Anything that fails a check goes to a review queue with the reason, and never reaches Xero: duplicate invoice numbers, totals that do not add up, unapproved suppliers, unusual amounts and the wrong currency',
+					'Every document is logged with a link back to the email it came from'
+				]
+			},
+			{
+				heading: 'Tested',
+				paragraphs: [
+					'On a 30-document test set of PDFs, a scan and phone photos, all 30 were routed correctly. 17 invoices were posted to Xero as draft bills, 9 problem documents were held for review with none reaching Xero, 2 credit notes were logged and 2 documents that were not invoices were skipped.',
+					'The test was a single run on made-up test documents, against the Xero Demo Company.'
+				]
+			},
+			{
+				heading: 'A different way in',
+				paragraphs: [
+					'This solves the same accounts payable problem as the AI invoice matching prototype and the document intake module. The difference is the intake: nothing is uploaded, because the workflow reads the inbox the invoices already arrive in. It is built on n8n, a workflow tool, rather than as custom software, so it fits a business that wants the result without a new application to run.'
+				]
+			}
+		],
+		stack: 'n8n; Claude (Anthropic API); Gmail; Google Sheets; Xero. 2026.',
+		media: {
+			title: 'Walkthrough',
+			caption: 'A supplier email read by Claude and posted to Xero as a draft bill, and the results on a 30-document test set',
+			video: '/work/ai-invoice-inbox/walkthrough.mp4',
+			poster: '/work/ai-invoice-inbox/poster.png',
+			width: 1920,
+			height: 1080,
+			alt: 'Screen recording of the invoice inbox workflow: a supplier invoice photographed on a phone and the draft bill Xero received from it, the n8n run that processed the email, and the results on a 30-document test set: 17 invoices posted to Xero as draft bills, 9 problem documents held for review with none reaching Xero, 2 credit notes logged and 2 non-invoices skipped.'
+		},
+		links: [
+			{ label: 'AI invoice matching, with approval limits', href: '/work/ai-invoice-matching/' },
+			{ label: 'AI document intake, with a review queue', href: '/work/ai-document-intake/' }
+		]
 	},
 	{
 		slug: 'ai-document-intake',
