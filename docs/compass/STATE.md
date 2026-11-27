@@ -2,7 +2,7 @@
 type: state
 status: current
 origin: ai-derived
-verified: 2026-11-17
+verified: 2026-11-27
 sources:
   - src/lib/site.ts
   - src/lib/pages.ts
